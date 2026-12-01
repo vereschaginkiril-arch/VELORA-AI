@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: velora-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_CHAT_MODEL
+        value: gpt-4.1-mini
+      - key: AI_IMAGE_MODEL
+        value: gpt-image-1
